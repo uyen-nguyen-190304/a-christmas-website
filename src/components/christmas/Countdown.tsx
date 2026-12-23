@@ -1,6 +1,6 @@
 import { useEffect, useState } from 'react';
 import { christmas } from '@/config/christmas';
-import { remaining, zonedTarget } from './countdown';
+import { remaining, zonedTarget } from './countdown.ts';
 const target=zonedTarget(christmas.countdown.date,christmas.countdown.time,christmas.countdown.timezone);
 export function Countdown() {
   const [now,setNow]=useState<number|null>(null);

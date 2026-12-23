@@ -1,11 +1,12 @@
 import { useEffect, useRef, useState } from 'react';
 import { ChevronDown, Music2, VolumeX, Pause, Play } from 'lucide-react';
 import { christmas } from '@/config/christmas';
-import { ChristmasTree, TypographicTulip, FlowerBouquet } from './GlyphArtwork';
+import { TypographicTulip, FlowerBouquet } from './GlyphArtwork';
+import { ChristmasTree } from './ChristmasTree';
 import { AsciiGallery } from './AsciiGallery';
 import { AsciiToad } from './AsciiToad';
 import { LoveLetter } from './LoveLetter';
-import { Countdown } from './Countdown';
+import { Countdown } from './Countdown.tsx';
 import { Atmosphere } from './Atmosphere';
 
 function Divider() {return <div className="star-divider" aria-hidden="true"><span>✧</span></div>;}
@@ -29,7 +30,7 @@ export default function ChristmasExperience() {
     <div className="experience-controls">
       {christmas.soundtrack&&<button onClick={toggleMusic} aria-label={music?'Mute music':'Play music'}>{music?<VolumeX size={14}/>:<Music2 size={14}/>}<span>{music?'SOUND ON':'SOUND OFF'}</span></button>}
       <button onClick={()=>setPaused(v=>!v)} aria-label={paused?'Resume animation':'Pause animation'}>{paused?<Play size={12}/>:<Pause size={12}/>}<span>{paused?'STILLNESS':'SLOWLY, SOFTLY'}</span></button>
-      {audioError&&<span role="status" className="eyebrow">The soundtrack couldn’t play.</span>}
+      {audioError&&<span role="status" className="eyebrow">The soundtrack couldn't play.</span>}
     </div>
     <section className="opening" aria-labelledby="opening-title">
       <div className="opening-composition">
@@ -38,13 +39,13 @@ export default function ChristmasExperience() {
       </div>
       <div className="opening-toad"><AsciiToad/><span className="eyebrow">EVEN THE LITTLE THINGS LOVE YOU.</span></div>
       <a className="scroll-cue" href="#us" aria-label="Scroll to our memories"><span>THERE’S A LITTLE MORE TO THIS STORY</span><ChevronDown size={15}/></a>
-      <span className="opening-year eyebrow">CHRISTMAS · {christmas.year}</span>
+      <span className="opening-year eyebrow"> December 24, 2026 </span>
     </section>
-    <section className="memories-section" id="us" aria-labelledby="memories-title">
+    {christmas.gallery.length > 0 && <section className="memories-section" id="us" aria-labelledby="memories-title">
       <header className="section-heading reveal"><span className="eyebrow">01 / THE MOMENTS I KEEP</span><h2 id="memories-title">Us, in {christmas.year}.</h2><Divider/></header>
       <div className="reveal"><AsciiGallery/></div>
       <div className="particle-transition" aria-hidden="true">{Array.from({length:55},(_,i)=><span key={i} style={{left:`${(i*73)%100}%`,top:`${(i*37)%100}%`,animationDelay:`${-i*.37}s`}}>{'love.*'[i%6]}</span>)}</div>
-    </section>
+    </section>}
     <section className="flower-section" aria-labelledby="flower-title">
       <span className="eyebrow flower-kicker reveal">02 / SOMETHING THAT NEVER WILTS</span>
       <div className="single-flower"><TypographicTulip paused={paused}/></div>
