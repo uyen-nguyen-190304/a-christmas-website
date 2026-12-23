@@ -5,11 +5,11 @@ const ChristmasExperience = lazy(() => import("@/components/christmas/ChristmasE
 
 export const Route = createFileRoute("/")({
   head: () => ({ meta: [
-    { title: "Merry Christmas, My Love" },
-    { name: "description", content: "A private Christmas letter, memories, and flowers made just for her." },
+    { title: "A Christmas Love Letter" },
+    { name: "description", content: "For my tipsy típpy típ." },
     { name: "robots", content: "noindex, nofollow" },
-    { property: "og:title", content: "Merry Christmas, My Love" },
-    { property: "og:description", content: "A private Christmas letter, memories, and flowers made just for her." },
+    { property: "og:title", content: "A Christmas Love Letter" },
+    { property: "og:description", content: "For my tipsy típpy típ." },
     { property: "og:type", content: "website" },
     { name: "twitter:card", content: "summary_large_image" },
   ] }),
