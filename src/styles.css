@@ -161,7 +161,7 @@ section { position: relative; min-height: 100svh; padding: clamp(5rem, 10vw, 9re
 .flower-section { min-height: 155svh; padding-top: 4rem; }
 .flower-kicker { position: absolute; z-index: 2; left: 50%; top: 4rem; transform: translateX(-50%); white-space: nowrap; }
 .single-flower { position: sticky; top: 0; height: 100svh; min-height: 640px; }
-.single-flower .typographic-tulip-shell { position: absolute; top: 52%; left: 50%; transform: translate(-50%, -50%); width: 82%; height: 85%; }
+.single-flower .typographic-tulip-shell { position: absolute; top: 53%; left: 50%; transform: translate(-50%, -50%); width: 82%; height: 85%; }
 .typographic-tulip-shell .glyph-artwork.tulip { width: 100%; height: 100%; }
 .glyph-artwork.tulip.pan-enabled { cursor: grab; }
 .glyph-artwork.tulip.panning { cursor: grabbing; }

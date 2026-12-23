@@ -1,7 +1,7 @@
 import { useEffect, useRef, useState } from 'react';
 import { ChevronDown, Music2, VolumeX, Pause, Play } from 'lucide-react';
 import { christmas } from '@/config/christmas';
-import { FlowerBouquet } from './GlyphArtwork';
+import { GlowingLilies } from './GlowingLilies';
 import { TypographicTulip } from './TypographicTulip';
 import { ChristmasTree } from './ChristmasTree';
 import { AsciiGallery } from './AsciiGallery';
@@ -35,7 +35,7 @@ export default function ChristmasExperience() {
     </div>
     <section className="opening" aria-labelledby="opening-title">
       <div className="opening-composition">
-        <div className="opening-copy"><span className="eyebrow opening-kicker">A CHRISTMAS LOVE LETTER, JUST FOR YOU</span><h1 id="opening-title">Merry<br/>Christmas<span className="heading-period">.</span></h1><p>for {christmas.recipient}.</p><span className="opening-dedication eyebrow">FROM {christmas.sender.toUpperCase()}, WITH LOVE <span>♡</span></span></div>
+        <div className="opening-copy"><span className="eyebrow opening-kicker">A CHRISTMAS LOVE LETTER, FOR MY LOVER GIRL </span><h1 id="opening-title">Merry<br/>Christmas<span className="heading-period">.</span></h1><p>for {christmas.recipient}.</p><span className="opening-dedication eyebrow">FROM {christmas.sender.toUpperCase()}, WITH LOVE <span>♡</span></span></div>
         <div className="opening-tree"><ChristmasTree paused={paused}/></div>
       </div>
       <div className="opening-toad"><AsciiToad/><span className="eyebrow">EVEN THE LITTLE THINGS LOVE YOU.</span></div>
@@ -53,7 +53,7 @@ export default function ChristmasExperience() {
       <div className="flower-caption reveal"><h2 id="flower-title">A flower for you.</h2><p className="eyebrow">EVERY LETTER, A LITTLE I LOVE YOU.</p></div>
     </section>
     <section className="letter-section" aria-label="My letter to you">
-      <div className="letter-composition"><div className="reveal"><LoveLetter/></div><div className="letter-art"><FlowerBouquet paused={paused}/><div className="bouquet-toad"><AsciiToad/></div></div></div>
+      <div className="letter-composition"><div className="reveal"><LoveLetter/></div><div className="letter-art"><GlowingLilies paused={paused}/></div></div>
     </section>
     <section className="reunion-section" aria-labelledby="reunion-title">
       <header className="section-heading reveal"><span className="eyebrow">03 / THE BEST PART IS STILL TO COME</span><h2 id="reunion-title">Until I see you again.</h2><Divider/></header>
