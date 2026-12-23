@@ -38,7 +38,7 @@ export default function ChristmasExperience() {
         <div className="opening-copy"><span className="eyebrow opening-kicker">A CHRISTMAS LOVE LETTER, FOR MY LOVER GIRL </span><h1 id="opening-title">Merry<br/>Christmas<span className="heading-period">.</span></h1><p>for {christmas.recipient}.</p><span className="opening-dedication eyebrow">FROM {christmas.sender.toUpperCase()}, WITH LOVE <span>♡</span></span></div>
         <div className="opening-tree"><ChristmasTree paused={paused}/></div>
       </div>
-      <div className="opening-toad"><AsciiToad/><span className="eyebrow">EVEN THE LITTLE THINGS LOVE YOU.</span></div>
+      <div className="opening-toad"><AsciiToad variant="landing"/><span className="eyebrow">EVEN THE LITTLE THINGS LOVE YOU.</span></div>
       <a className="scroll-cue" href="#us" aria-label="Scroll to our memories"><span>THERE’S A LITTLE MORE TO THIS STORY</span><ChevronDown size={15}/></a>
       <span className="opening-year eyebrow"> December 24, 2026 </span>
     </section>
