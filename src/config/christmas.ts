@@ -14,7 +14,7 @@ export const christmas = {
 
     'i used to wonder who i would eventually end up with, what they would be like, and how we would come into each other\'s lives. now, i find myself wondering how i got this lucky to have em in my life and to get to be yours. yêu em quá hihihihihihi :P',
 
-    'there’s still so much about you i haven’t gotten to know, and so much of life that i want us to experience together. and to think that it’s you who i have by my side make me all blush and titter and chuckle. i look forward to all the little things with you just as much as the big one teehee',
+    'there’s still so much about you i haven’t gotten to know, and so much of life that i want us to experience together. and to think that it’s you who i have by my side make me all blush and chuckle and giggle. i look forward to all the little things with you just as much as the big one teehee',
 
     'i’m glad it’s you i get to end 2026 with, and even more so that it’s you i get to start 2027 with. i miss our kisses, our cuddlings, and our goofy moments. i miss waking up seeing you. chị nhớ em nhiều tuhuhuhuhuhu. cant wait to see you again urgh'
   ],
