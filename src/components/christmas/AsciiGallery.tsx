@@ -7,27 +7,50 @@ function AsciiPhoto({ photo, reveal }: { photo: typeof christmas.gallery[number]
   const canvas = useRef<HTMLCanvasElement>(null);
   const [loaded, setLoaded] = useState(false);
   const [failed, setFailed] = useState(false);
+  const [hovered, setHovered] = useState(false);
+  const [manualFlip, setManualFlip] = useState<boolean | null>(null);
+  const flipped = manualFlip ?? hovered;
   useEffect(() => {
     const el = canvas.current; if (!el) return;
     const image = new Image(); image.crossOrigin = 'anonymous';
     image.onload = () => {
-      const sample = document.createElement('canvas'); sample.width = 110; sample.height = 90;
+      const sample = document.createElement('canvas'); sample.width = 66; sample.height = 54;
       const context = sample.getContext('2d')!;
       // Center-crop the same photograph that appears beneath the text.
-      const sourceWidth = image.height * 1.22;
-      context.drawImage(image, (image.width-sourceWidth)/2, 0, sourceWidth, image.height,0,0,110,90);
+      const targetAspect = sample.width / sample.height;
+      const imageAspect = image.width / image.height;
+      const sourceWidth = imageAspect > targetAspect ? image.height * targetAspect : image.width;
+      const sourceHeight = imageAspect > targetAspect ? image.height : image.width / targetAspect;
+      context.drawImage(
+        image,
+        (image.width - sourceWidth) / 2,
+        (image.height - sourceHeight) / 2,
+        sourceWidth,
+        sourceHeight,
+        0,
+        0,
+        sample.width,
+        sample.height,
+      );
       try {
-        const pixels = context.getImageData(0,0,110,90).data;
+        const pixels = context.getImageData(0,0,sample.width,sample.height).data;
         el.width = 880; el.height = 720;
-        const paint = el.getContext('2d')!; paint.font = '9px monospace'; paint.textBaseline = 'top';
+        const paint = el.getContext('2d')!; paint.font = 'bold 13px monospace'; paint.textAlign = 'center'; paint.textBaseline = 'middle';
         const palette = getComputedStyle(document.documentElement);
-        const chars = ' .,:;i!+*oO#@';
-        for (let y=0;y<90;y++) for (let x=0;x<110;x++) {
-          const index=(y*110+x)*4, light=((pixels[index]??0)*.2126+(pixels[index+1]??0)*.7152+(pixels[index+2]??0)*.0722)/255;
-          paint.fillStyle=palette.getPropertyValue(light>.67 ? '--art-ivory' : x%17===0 ? '--art-pink' : '--art-sage');
-          paint.globalAlpha=.38+light*.62;
-          paint.fillText(chars[Math.floor(light*(chars.length-1))]??'.',x*8,y*8);
+        const chars = ' .,:;!+*#%@';
+        const cellWidth = el.width / sample.width;
+        const cellHeight = el.height / sample.height;
+        for (let y=0;y<sample.height;y++) for (let x=0;x<sample.width;x++) {
+          const index=(y*sample.width+x)*4;
+          const rawLight=((pixels[index]??0)*.2126+(pixels[index+1]??0)*.7152+(pixels[index+2]??0)*.0722)/255;
+          const contrast=Math.max(0,Math.min(1,(rawLight-.08)/.82));
+          if(contrast<.08)continue;
+          const light=Math.pow(contrast,.82);
+          paint.fillStyle=palette.getPropertyValue(light>.78 ? '--art-ivory' : light>.48 ? '--art-pink' : '--art-sage');
+          paint.globalAlpha=.82+light*.18;
+          paint.fillText(chars[Math.round(light*(chars.length-1))]??'.',x*cellWidth+cellWidth/2,y*cellHeight+cellHeight/2);
         }
+        paint.globalAlpha=1;
         setLoaded(true);
       } catch { setFailed(true); }
     };
@@ -35,10 +58,24 @@ function AsciiPhoto({ photo, reveal }: { photo: typeof christmas.gallery[number]
     return () => { image.onload=null; image.onerror=null; };
   }, [photo.src]);
   return <figure className="memory" style={{ '--reveal': failed ? 1 : reveal } as React.CSSProperties}>
-    <div className="memory-image">
-      <img src={photo.src} alt={photo.alt} loading="lazy" />
-      <canvas ref={canvas} data-ascii-ready={loaded ? "true" : "false"} aria-hidden="true" style={{ opacity: loaded ? 1-reveal : 0 }} />
-    </div>
+    <button
+      type="button"
+      className={`memory-flip${flipped ? ' is-flipped' : ''}`}
+      onPointerEnter={(event) => { if(event.pointerType==='mouse'){setManualFlip(null);setHovered(true);} }}
+      onPointerLeave={(event) => { if(event.pointerType==='mouse')setHovered(false); }}
+      onClick={() => setManualFlip((value) => !(value ?? hovered))}
+      aria-label={flipped ? 'Show ASCII art' : `Show original photo: ${photo.alt}`}
+      aria-pressed={flipped}
+    >
+      <span className="memory-flip-inner">
+        <span className="memory-image memory-front" aria-hidden="true">
+          <canvas ref={canvas} data-ascii-ready={loaded ? "true" : "false"} style={{ opacity: loaded ? 1 : 0 }} />
+        </span>
+        <span className="memory-image memory-back" aria-hidden="true">
+          <img src={photo.src} alt="" loading="lazy" />
+        </span>
+      </span>
+    </button>
     <figcaption><span className="eyebrow">{photo.date}</span><p>{photo.caption}</p></figcaption>
   </figure>;
 }
@@ -63,6 +100,6 @@ export function AsciiGallery() {
       <span aria-live="polite">{String(index+1).padStart(2,'0')} <span className="quiet">/ {String(christmas.gallery.length).padStart(2,'0')}</span></span>
       <button onClick={()=>api?.scrollNext()} disabled={!canNext} aria-label="Next memory"><ArrowRight size={17}/></button>
     </div>
-    <p className="gallery-note eyebrow">A FEW MOMENTS. A WHOLE WORLD.</p>
+    <p className="gallery-note eyebrow">I'M GLAD IT'S YOU. IT'S ALWAYS BEEN YOU.</p>
   </div>;
 }
