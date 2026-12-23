@@ -1,0 +1,6 @@
+"$schema" = "https://open-api.netlify.com/netlify.schema.json"
+
+[build]
+  command = "bun run build"
+  # Nitro's Netlify preset writes the static assets to dist, not dist/client.
+  publish = "dist"
