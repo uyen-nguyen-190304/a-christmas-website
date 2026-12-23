@@ -158,9 +158,24 @@ section { position: relative; min-height: 100svh; padding: clamp(5rem, 10vw, 9re
 .quiet { opacity: .45; }.gallery-note { text-align: center; margin-top: 1.25rem; }
 .particle-transition { position: absolute; left: 0; right: 0; bottom: -8rem; height: 16rem; pointer-events: none; overflow: hidden; }
 .particle-transition span { position: absolute; font: 10px var(--font-mono); color: var(--art-pink); text-shadow: var(--glow-pink); animation: disperse 9s ease-in-out infinite; }.particle-transition span:nth-child(3n) { color: var(--art-ivory); }
-.flower-section { min-height: 140svh; padding-top: 4rem; }
+.flower-section { min-height: 155svh; padding-top: 4rem; }
 .flower-kicker { position: absolute; z-index: 2; left: 50%; top: 4rem; transform: translateX(-50%); white-space: nowrap; }
 .single-flower { position: sticky; top: 0; height: 100svh; min-height: 640px; }
+.single-flower .typographic-tulip-shell { position: absolute; top: 52%; left: 50%; transform: translate(-50%, -50%); width: 82%; height: 85%; }
+.typographic-tulip-shell .glyph-artwork.tulip { width: 100%; height: 100%; }
+.glyph-artwork.tulip.pan-enabled { cursor: grab; }
+.glyph-artwork.tulip.panning { cursor: grabbing; }
+.flower-zoom-controls { position: absolute; z-index: 3; top: .75rem; right: .75rem; display: flex; align-items: center; gap: .2rem; padding: .25rem; border: 1px solid color-mix(in oklab, var(--art-ivory) 24%, transparent); border-radius: 2px; background: color-mix(in oklab, var(--art-night) 86%, transparent); backdrop-filter: blur(6px); }
+.flower-rotation-controls { position: absolute; z-index: 3; top: 3.6rem; right: .75rem; display: flex; align-items: center; gap: .35rem; width: min(14rem, 76%); padding: .25rem .4rem; border: 1px solid color-mix(in oklab, var(--art-ivory) 24%, transparent); border-radius: 2px; background: color-mix(in oklab, var(--art-night) 86%, transparent); backdrop-filter: blur(6px); }
+.flower-rotation-controls button { display: grid; flex: 0 0 1.8rem; place-items: center; height: 1.8rem; color: var(--art-ivory); opacity: .8; }
+.flower-rotation-controls button:hover, .flower-rotation-controls button:focus-visible { color: var(--art-gold); opacity: 1; outline: none; }
+.flower-rotation-controls button:disabled { opacity: .35; cursor: default; }
+.flower-rotation-controls input { min-width: 0; width: 100%; accent-color: var(--art-gold); }
+.flower-rotation-controls output { min-width: 4ch; text-align: right; color: var(--art-ivory); font: .58rem var(--font-mono); }
+.flower-zoom-controls button { display: grid; place-items: center; width: 2rem; height: 2rem; color: var(--art-ivory); opacity: .8; }
+.flower-zoom-controls button:hover, .flower-zoom-controls button:focus-visible { color: var(--art-gold); opacity: 1; outline: none; }
+.flower-zoom-controls button:disabled { opacity: .35; cursor: default; }
+.flower-zoom-controls output { min-width: 3.5ch; text-align: center; color: var(--art-ivory); font: .58rem var(--font-mono); }
 .flower-caption { position: absolute; z-index: 2; left: 50%; bottom: 16svh; transform: translateX(-50%); text-align: center; width: max-content; }
 .flower-caption h2 { font-size: clamp(2.4rem, 4vw, 4.2rem); margin-bottom: .6rem; }
 .letter-section { min-height: auto; padding-top: 10rem; }
@@ -188,7 +203,7 @@ section { position: relative; min-height: 100svh; padding: clamp(5rem, 10vw, 9re
   .opening-kicker { margin-bottom: 1.3rem; font-size: .54rem; }.opening h1 { font-size: clamp(4.2rem, 20vw, 6rem); }.opening-copy p { margin: 1rem 0 0; font-size: 1.8rem; }.opening-dedication { display: none; }
   .opening-tree { height: 58svh; min-height: 400px; margin: 0 -1rem; }.opening-toad { bottom: 4.2rem; left: .8rem; }.opening-toad .eyebrow, .opening-year { display: none; }.scroll-cue span { display: none; }
   .gallery-slide { flex-basis: 84vw; padding: 0 .4rem; }.particle-transition { height: 10rem; }
-  .flower-section { min-height: 118svh; }.single-flower { min-height: 560px; }.flower-kicker { font-size: .52rem; }.flower-caption { bottom: 12svh; }
+  .flower-section { min-height: 130svh; }.single-flower { min-height: 560px; }.single-flower .typographic-tulip-shell { width: 90%; height: 78%; }.flower-zoom-controls { top: .5rem; right: .5rem; }.flower-zoom-controls button { width: 1.9rem; height: 1.9rem; }.flower-kicker { font-size: .52rem; }.flower-caption { bottom: 12svh; }
   .letter-section { padding-top: 6rem; }.letter-composition { grid-template-columns: 1fr; }.love-letter { font-size: 1.2rem; }.letter-art { height: 72svh; min-height: 520px; }.love-letter .star-divider { margin-left: 0; }
   .countdown { gap: .4rem; }.countdown-unit > div { gap: .35rem; font-size: clamp(2.2rem, 12vw, 3.8rem); }.countdown-unit .eyebrow { font-size: .48rem; padding-right: 1rem; }.toad-scene.pair pre { font-size: 6px; }.toad-flowers span:nth-child(n+11) { display: none; }
 }

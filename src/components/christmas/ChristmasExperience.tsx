@@ -1,7 +1,8 @@
 import { useEffect, useRef, useState } from 'react';
 import { ChevronDown, Music2, VolumeX, Pause, Play } from 'lucide-react';
 import { christmas } from '@/config/christmas';
-import { TypographicTulip, FlowerBouquet } from './GlyphArtwork';
+import { FlowerBouquet } from './GlyphArtwork';
+import { TypographicTulip } from './TypographicTulip';
 import { ChristmasTree } from './ChristmasTree';
 import { AsciiGallery } from './AsciiGallery';
 import { AsciiToad } from './AsciiToad';
@@ -34,7 +35,7 @@ export default function ChristmasExperience() {
     </div>
     <section className="opening" aria-labelledby="opening-title">
       <div className="opening-composition">
-        <div className="opening-copy"><span className="eyebrow opening-kicker">A LITTLE CHRISTMAS MAGIC, JUST FOR YOU</span><h1 id="opening-title">Merry<br/>Christmas<span className="heading-period">.</span></h1><p>for {christmas.recipient}.</p><span className="opening-dedication eyebrow">FROM {christmas.sender.toUpperCase()}, WITH LOVE <span>♡</span></span></div>
+        <div className="opening-copy"><span className="eyebrow opening-kicker">A CHRISTMAS LOVE LETTER, JUST FOR YOU</span><h1 id="opening-title">Merry<br/>Christmas<span className="heading-period">.</span></h1><p>for {christmas.recipient}.</p><span className="opening-dedication eyebrow">FROM {christmas.sender.toUpperCase()}, WITH LOVE <span>♡</span></span></div>
         <div className="opening-tree"><ChristmasTree paused={paused}/></div>
       </div>
       <div className="opening-toad"><AsciiToad/><span className="eyebrow">EVEN THE LITTLE THINGS LOVE YOU.</span></div>
@@ -46,7 +47,7 @@ export default function ChristmasExperience() {
       <div className="reveal"><AsciiGallery/></div>
       <div className="particle-transition" aria-hidden="true">{Array.from({length:55},(_,i)=><span key={i} style={{left:`${(i*73)%100}%`,top:`${(i*37)%100}%`,animationDelay:`${-i*.37}s`}}>{'love.*'[i%6]}</span>)}</div>
     </section>}
-    <section className="flower-section" aria-labelledby="flower-title">
+    <section className="flower-section" aria-labelledby="flower-title" data-flower-scroll>
       <span className="eyebrow flower-kicker reveal">02 / SOMETHING THAT NEVER WILTS</span>
       <div className="single-flower"><TypographicTulip paused={paused}/></div>
       <div className="flower-caption reveal"><h2 id="flower-title">A flower for you.</h2><p className="eyebrow">EVERY LETTER, A LITTLE I LOVE YOU.</p></div>
